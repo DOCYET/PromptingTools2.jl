@@ -1,3 +1,7 @@
+
+using Test
+using PromptingTools2
+using HTTP
 using PromptingTools2: TestEchoOpenAIResponseSchema, OpenAIResponseSchema,
                        AbstractOpenAIResponseSchema, render
 using PromptingTools2: AIMessage, DataMessage, SystemMessage, UserMessage, AbstractMessage

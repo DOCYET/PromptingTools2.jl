@@ -1,7 +1,7 @@
 # RAG Tools Introduction
 
 > [!IMPORTANT]  
-> **RAGTools has moved to a separate package since PromptingTools v0.75!**  
+> **RAGTools has moved to a separate package since PromptingTools2 v0.75!**  
 > This documentation demonstrates the RAG ecosystem but all functionality is now in [RAGTools.jl](https://github.com/JuliaGenAI/RAGTools.jl). See our [Migration Guide](../ragtools_migration.md) for details.
 
 `RAGTools` provides a set of utilities for building Retrieval-Augmented Generation (RAG) applications - applications that generate answers by combining knowledge of the underlying AI model with information from your knowledge base.
@@ -18,7 +18,7 @@ const RT = RAGTools
 ```
 
 > [!NOTE]  
-> Since PromptingTools v0.75, RAGTools is a separate package. Install it with `using Pkg; Pkg.add("RAGTools")`. The API remains identical - only the import changes!
+> Since PromptingTools2 v0.75, RAGTools is a separate package. Install it with `using Pkg; Pkg.add("RAGTools")`. The API remains identical - only the import changes!
 
 
 ## Highlights
@@ -97,7 +97,7 @@ result = airag(index; question, return_all=true)
 ##   tag_candidates: CandidateChunks{Int64, Float32}
 ##   filtered_candidates: CandidateChunks{Int64, Float32}
 ##   reranked_candidates: CandidateChunks{Int64, Float32}
-##   conversations: Dict{Symbol, Vector{<:PromptingTools.AbstractMessage}}
+##   conversations: Dict{Symbol, Vector{<:PromptingTools2.AbstractMessage}}
 ```
 
 You can still get the message from the result, see `result.conversations[:final_answer]` (the dictionary keys correspond to the function names of those steps).
@@ -159,7 +159,7 @@ Want more?
 See `examples/building_RAG.jl` for a comprehensive example. Note that examples now use `using RAGTools` instead of the experimental module.
 
 > [!TIP]  
-> **Migrating from PromptingTools.Experimental.RAGTools?**  
+> **Migrating from PromptingTools2.Experimental.RAGTools?**  
 > Check out our detailed [Migration Guide](../ragtools_migration.md) with step-by-step instructions and examples.
 
 ## RAG Interface
@@ -182,7 +182,7 @@ In addition, observe the "kwargs" names, that's how the keyword arguments for ea
 The system is designed to be hackable and extensible at almost every entry point.
 If you want to customize the behavior of any step, you can do so by defining a new type and defining a new method for the step you're changing, eg, 
 ```julia
-PromptingTools.Experimental.RAGTools: rerank
+PromptingTools2.Experimental.RAGTools: rerank
 
 struct MyReranker <: AbstractReranker end
 rerank(::MyReranker, index, candidates) = ...

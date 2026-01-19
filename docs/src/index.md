@@ -3,7 +3,7 @@
 layout: home
 
 hero:
-  name: PromptingTools.jl
+  name: PromptingTools2.jl
   tagline: Streamline Your Interactions with GenAI Models
   description: Discover the power of GenerativeAI and build mini workflows to save you 20 minutes every day.
   image:
@@ -21,7 +21,7 @@ hero:
       link: /frequently_asked_questions
     - theme: alt
       text: View on GitHub
-      link: https://github.com/svilupp/PromptingTools.jl
+      link: https://github.com/DOCYET/PromptingTools2.jl
 
 features:
   - icon: <img width="64" height="64" src="https://img.icons8.com/clouds/100/000000/brain.png" alt="Simplify"/>
@@ -43,17 +43,17 @@ features:
 
 <div class="vp-doc" style="width:80%; margin:auto">
 
-<h1> Why PromptingTools.jl? </h1>
+<h1> Why PromptingTools2.jl? </h1>
 
-Prompt engineering is neither fast nor easy. Moreover, different models and their fine-tunes might require different prompt formats and tricks, or perhaps the information you work with requires special models to be used. PromptingTools.jl is meant to unify the prompts for different backends and make the common tasks (like templated prompts) as simple as possible. 
+Prompt engineering is neither fast nor easy. Moreover, different models and their fine-tunes might require different prompt formats and tricks, or perhaps the information you work with requires special models to be used. PromptingTools2.jl is meant to unify the prompts for different backends and make the common tasks (like templated prompts) as simple as possible. 
 
 <h2> Getting Started </h2>
 
-Add PromptingTools, set OpenAI API key and generate your first answer:
+Add PromptingTools2, set OpenAI API key and generate your first answer:
 
 ```julia
 using Pkg
-Pkg.add("PromptingTools")
+Pkg.add("PromptingTools2")
 # Requires OPENAI_API_KEY environment variable!
 
 ai"What is the meaning of life?"
@@ -62,11 +62,11 @@ ai"What is the meaning of life?"
 For more information, see the [Getting Started](@ref) section.
 
 <br>
-Ready to simplify your GenerativeAI tasks? Dive into PromptingTools.jl now and unlock your productivity.
+Ready to simplify your GenerativeAI tasks? Dive into PromptingTools2.jl now and unlock your productivity.
 
 <h2> Building a More Advanced Workflow? </h2>
 
-PromptingTools offers many advanced features:
+PromptingTools2 offers many advanced features:
 - Easy prompt templating and automatic serialization and tracing of your AI conversations for great observability
 - Ability to export into a ShareGPT-compatible format for easy fine-tuning
 - Code evaluation and automatic error localization for better LLM debugging

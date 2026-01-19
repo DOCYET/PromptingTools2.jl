@@ -1,5 +1,5 @@
 ```@meta
-CurrentModule = PromptingTools.Experimental.AgentTools
+CurrentModule = PromptingTools2.Experimental.AgentTools
 ```
 
 # Agent Tools Introduction
@@ -9,9 +9,9 @@ CurrentModule = PromptingTools.Experimental.AgentTools
 Import the module as follows:
 
 ```julia
-using PromptingTools.Experimental.AgentTools
+using PromptingTools2.Experimental.AgentTools
 # to access unexported functionality
-const AT = PromptingTools.Experimental.AgentTools
+const AT = PromptingTools2.Experimental.AgentTools
 ```
 
 ## Highlights

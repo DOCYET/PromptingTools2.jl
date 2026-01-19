@@ -38,12 +38,12 @@ Pkg.add("TextPrompts")
 
 ```julia
 using TextPrompts
-using PromptingTools
+using PromptingTools2
 
 # Load a prompt template from file
 prompt = load_prompt("prompts/system.txt")
 
-# Format with placeholders and convert to PromptingTools message
+# Format with placeholders and convert to PromptingTools2 message
 system_msg = prompt(; role = "Julia expert", task = "explain macros") |> SystemMessage
 
 # Use in aigenerate
@@ -136,14 +136,14 @@ partial = prompt(; name = "World", skip_validation = true)
 formatted2 = TextPrompts.format(prompt; name = "World", day = "Monday")
 ```
 
-### Integration with PromptingTools
+### Integration with PromptingTools2
 
 The pipe operator `|>` creates a seamless workflow:
 
 ```julia
 using TextPrompts
-using PromptingTools
-using PromptingTools: SystemMessage, UserMessage
+using PromptingTools2
+using PromptingTools2: SystemMessage, UserMessage
 
 # One-liner pattern for creating message arrays
 messages = [
@@ -183,7 +183,7 @@ save_prompt("output.txt", prompt)
 TextPrompts.jl works seamlessly with [Logfire.jl observability](observability_logfire.md):
 
 ```julia
-using TextPrompts, PromptingTools, Logfire
+using TextPrompts, PromptingTools2, Logfire
 
 Logfire.configure(service_name = "my-app")
 Logfire.instrument_promptingtools!()
@@ -206,7 +206,7 @@ This workflow enables continuous prompt improvement: version prompts in git, tra
 
 ## Example
 
-See the full example at [`examples/working_with_textprompts.jl`](https://github.com/svilupp/PromptingTools.jl/blob/main/examples/working_with_textprompts.jl).
+See the full example at [`examples/working_with_textprompts.jl`](https://github.com/DOCYET/PromptingTools2.jl/blob/main/examples/working_with_textprompts.jl).
 
 ## Further Reading
 

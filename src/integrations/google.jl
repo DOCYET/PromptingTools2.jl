@@ -237,7 +237,7 @@ msg.content # "1+1 is 2."
 ___
 You can provide the whole conversation or more intricate prompts as a `Vector{AbstractMessage}`:
 ```julia
-const PT = PromptingTools
+const PT = PromptingTools2
 
 conversation = [
     PT.SystemMessage("You're master Yoda from Star Wars trying to help the user become a Yedi."),

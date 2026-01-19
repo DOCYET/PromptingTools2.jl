@@ -4,8 +4,8 @@
 # It assumes that you've already installated and launched the Ollama server. For more details or troubleshooting advice, see the [Frequently Asked Questions](@ref) section.
 #
 # First, let's import the package and define a helper link for calling un-exported functions:
-using PromptingTools
-const PT = PromptingTools
+using PromptingTools2
+const PT = PromptingTools2
 
 # There were are several models from https://ollama.ai/library that we have added to our `PT.MODEL_REGISTRY`, which means you don't need to worry about schema changes:
 # Eg, "llama2" or "openhermes2.5-mistral" (see `PT.list_registry()` and `PT.list_aliases()`)

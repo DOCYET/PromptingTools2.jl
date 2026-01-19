@@ -1,11 +1,11 @@
-# Observability with Logfire.jl - PromptingTools Integration
+# Observability with Logfire.jl - PromptingTools2 Integration
 #
-# This example shows how to trace LLM calls made with PromptingTools using Logfire.jl.
+# This example shows how to trace LLM calls made with PromptingTools2 using Logfire.jl.
 # All AI operations are automatically traced with full observability including
 # tokens, costs, messages, and latency.
 #
 # IMPORTANT: You must install Logfire.jl first to enable this integration!
-# The PromptingTools extension is loaded automatically when Logfire.jl is present.
+# The PromptingTools2 extension is loaded automatically when Logfire.jl is present.
 #
 # ENVIRONMENT VARIABLES
 # =====================
@@ -17,7 +17,7 @@
 # INSTALLATION
 # ============
 # using Pkg
-# Pkg.add(["Logfire", "DotEnv"])  # This enables the PromptingTools extension
+# Pkg.add(["Logfire", "DotEnv"])  # This enables the PromptingTools2 extension
 #
 # Run: julia --project=. examples/observability_with_logfire.jl
 
@@ -25,7 +25,7 @@ using DotEnv
 DotEnv.load!()
 
 using Logfire
-using PromptingTools
+using PromptingTools2
 
 # =============================================================================
 # Setup (3 steps)
@@ -34,13 +34,13 @@ using PromptingTools
 # 1. Configure Logfire
 #    - Uses LOGFIRE_TOKEN from environment (loaded via DotEnv above)
 #    - Or pass token directly: Logfire.configure(token = "your-token", ...)
-Logfire.configure(service_name = "promptingtools-example")
+Logfire.configure(service_name = "PromptingTools2-example")
 
-# 2. Instrument PromptingTools - this wraps ALL registered models with tracing
+# 2. Instrument PromptingTools2 - this wraps ALL registered models with tracing
 #    The integration works by wrapping models in a Logfire tracing schema.
 Logfire.instrument_promptingtools!()
 
-# 3. Use PromptingTools as normal - traces are automatic!
+# 3. Use PromptingTools2 as normal - traces are automatic!
 
 # =============================================================================
 # Example 1: Simple text generation

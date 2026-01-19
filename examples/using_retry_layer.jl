@@ -5,7 +5,7 @@
 # that might have usage limits or temporary availability issues.
 
 # ## The Simplest workflow
-using PromptingTools
+using PromptingTools2
 
 # Enable the retry layer with default settings (retries 429 status codes)
 # This adds a middleware layer to HTTP requests that will automatically retry when rate limited
@@ -20,7 +20,7 @@ aigenerate("What is the meaning of life?")
 enable_retry!(false)
 
 ## Advanced usage: Configuring global defaults -- only before the first call to `custom_retry_layer`!
-using PromptingTools
+using PromptingTools2
 using HTTP
 
 # Enable with custom global defaults

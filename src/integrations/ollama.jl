@@ -123,7 +123,7 @@ See also: `ai_str`, `aai_str`, `aiembed`
 
 Simple hello world to test the API:
 ```julia
-const PT = PromptingTools
+const PT = PromptingTools2
 schema = PT.OllamaSchema() # We need to explicit if we want Ollama, OpenAISchema is the default
 
 msg = aigenerate(schema, "Say hi!"; model="openhermes2.5-mistral")
@@ -142,7 +142,7 @@ Note: We need to be explicit about the schema we want to use. If we don't, it wi
 ___
 You can use string interpolation:
 ```julia
-const PT = PromptingTools
+const PT = PromptingTools2
 schema = PT.OllamaSchema()
 a = 1
 msg=aigenerate(schema, "What is `\$a+\$a`?"; model="openhermes2.5-mistral")
@@ -151,7 +151,7 @@ msg.content # "The result of `1+1` is `2`."
 ___
 You can provide the whole conversation or more intricate prompts as a `Vector{AbstractMessage}`:
 ```julia
-const PT = PromptingTools
+const PT = PromptingTools2
 schema = PT.OllamaSchema()
 
 conversation = [

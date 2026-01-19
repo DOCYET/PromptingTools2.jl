@@ -1,5 +1,5 @@
 ```@meta
-CurrentModule = PromptingTools
+CurrentModule = PromptingTools2
 ```
 
 # Getting Started
@@ -20,7 +20,7 @@ Resources:
 - [OpenAI Documentation](https://platform.openai.com/docs/quickstart?context=python)
 - [Visual tutorial](https://www.maisieai.com/help/how-to-get-an-openai-api-key-for-chatgpt)
 
-You will need to set this key as an environment variable before using PromptingTools.jl:
+You will need to set this key as an environment variable before using PromptingTools2.jl:
 
 For a quick start, simply set it via `ENV["OPENAI_API_KEY"] = "your-api-key"`
 Alternatively, you can:
@@ -37,15 +37,15 @@ Resources:
 
 ## Installation
 
-PromptingTools can be installed using the following commands:
+PromptingTools2 can be installed using the following commands:
 
 ```julia
 using Pkg
-Pkg.add("PromptingTools.jl")
+Pkg.add("PromptingTools2.jl")
 ```
 
 Throughout the rest of this tutorial, we will assume that you have installed the
-PromptingTools package and have already typed `using PromptingTools` to bring all of the
+PromptingTools2 package and have already typed `using PromptingTools2` to bring all of the
 relevant variables into your current namespace.
 
 ## Quick Start with `@ai_str`

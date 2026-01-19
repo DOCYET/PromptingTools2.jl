@@ -10,5 +10,5 @@ outline: deep
 ```
 
 ```@autodocs
-Modules = [PromptingTools, PromptingTools.CustomRetryLayer]
+Modules = [PromptingTools2, PromptingTools2.CustomRetryLayer]
 ```

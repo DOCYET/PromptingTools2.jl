@@ -4,8 +4,8 @@
 #
 # First, let's import the package and define a helper link for calling un-exported functions:
 using FlashRank
-using PromptingTools
-const PT = PromptingTools
+using PromptingTools2
+const PT = PromptingTools2
 # Note: RAGTools has been moved to a dedicated package RAGTools.jl
 using RAGTools
 const RT = RAGTools

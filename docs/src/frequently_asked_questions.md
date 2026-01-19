@@ -155,12 +155,12 @@ This error is thrown when the OpenAI API key is not available in 1) local prefer
 
 First, check if you can access the key by running `ENV["OPENAI_API_KEY"]` in the Julia REPL. If it returns `nothing`, the key is not set.
 
-If the key is set, but you still get the error, there was a rare bug in earlier versions where if you first precompiled PromptingTools without the API key, it would remember it and "compile away" the `get(ENV,...)` function call. If you're experiencing this bug on the latest version of PromptingTools, please open an issue on GitHub.
+If the key is set, but you still get the error, there was a rare bug in earlier versions where if you first precompiled PromptingTools2 without the API key, it would remember it and "compile away" the `get(ENV,...)` function call. If you're experiencing this bug on the latest version of PromptingTools2, please open an issue on GitHub.
 
 The solution is to force a new precompilation, so you can do any of the below:
 1) Force precompilation (run `Pkg.precompile()` in the Julia REPL)
-2) Update the PromptingTools package (runs precompilation automatically)
-3) Delete your compiled cache in `.julia` DEPOT (usually `.julia/compiled/v1.10/PromptingTools`). You can do it manually in the file explorer or via Julia REPL: `rm("~/.julia/compiled/v1.10/PromptingTools", recursive=true, force=true)`
+2) Update the PromptingTools2 package (runs precompilation automatically)
+3) Delete your compiled cache in `.julia` DEPOT (usually `.julia/compiled/v1.10/PromptingTools2`). You can do it manually in the file explorer or via Julia REPL: `rm("~/.julia/compiled/v1.10/PromptingTools2", recursive=true, force=true)`
 
 ## Getting an error "Rate limit exceeded" from OpenAI?
 
@@ -251,7 +251,7 @@ msg = aigenerate("What is the meaning of life?"; model="oro1m", no_system_messag
 
 This is a guide for OpenAI's API key, but it works for any other API key you might need (eg, `MISTRAL_API_KEY` for MistralAI API).
 
-To use the OpenAI API with PromptingTools.jl, set your API key as an environment variable:
+To use the OpenAI API with PromptingTools2.jl, set your API key as an environment variable:
 
 ```julia
 ENV["OPENAI_API_KEY"] = "your-api-key"
@@ -275,11 +275,11 @@ Resources:
 
 You can also set the API key in `LocalPreferences.toml`, so it persists across sessions and projects.
 
-Use: `PromptingTools.set_preferences!("OPENAI_API_KEY"=>"your-api-key")`
+Use: `PromptingTools2.set_preferences!("OPENAI_API_KEY"=>"your-api-key")`
 
-To double-check, run `PromptingTools.get_preferences("OPENAI_API_KEY")` and you should see your key!
+To double-check, run `PromptingTools2.get_preferences("OPENAI_API_KEY")` and you should see your key!
 
-See more detail in the `?PromptingTools.PREFERENCES` docstring.
+See more detail in the `?PromptingTools2.PREFERENCES` docstring.
 
 ## Understanding the API Keyword Arguments in `aigenerate` (`api_kwargs`)
   
@@ -287,19 +287,19 @@ See [OpenAI API reference](https://platform.openai.com/docs/guides/text-generati
 
 ## Instant Access from Anywhere
 
-For easy access from anywhere, add PromptingTools into your `startup.jl` (can be found in `~/.julia/config/startup.jl`).
+For easy access from anywhere, add PromptingTools2 into your `startup.jl` (can be found in `~/.julia/config/startup.jl`).
 
 Add the following snippet:
 ```
-using PromptingTools
-const PT = PromptingTools # to access unexported functions and types
+using PromptingTools2
+const PT = PromptingTools2 # to access unexported functions and types
 ```
 
 Now, you can just use `ai"Help me do X to achieve Y"` from any REPL session!
 
 ## Open Source Alternatives
 
-The ethos of PromptingTools.jl is to allow you to use whatever model you want, which includes Open Source LLMs. The most popular and easiest to setup is [Ollama.ai](https://ollama.ai/) - see below for more information.
+The ethos of PromptingTools2.jl is to allow you to use whatever model you want, which includes Open Source LLMs. The most popular and easiest to setup is [Ollama.ai](https://ollama.ai/) - see below for more information.
 
 ## Setup Guide for Ollama
 
@@ -326,7 +326,7 @@ If you tend to use non-default options, it can get tedious to specify `PT.*` eve
 
 There are three ways how you can customize your workflows (especially when you use Ollama or other local models):
 
-1) Import the functions/types you need explicitly at the top (eg, `using PromptingTools: OllamaSchema`)
+1) Import the functions/types you need explicitly at the top (eg, `using PromptingTools2: OllamaSchema`)
 2) Register your model and its associated schema  (`PT.register_model!(; name="123", schema=PT.OllamaSchema())`). You won't have to specify the schema anymore only the model name. See [Working with Ollama](#working-with-ollama) for more information.
 3) Override your default model (`PT.MODEL_CHAT`) and schema (`PT.PROMPT_SCHEMA`). It can be done persistently with Preferences, eg, `PT.set_preferences!("PROMPT_SCHEMA" => "OllamaSchema", "MODEL_CHAT"=>"llama2")`.
 
@@ -369,11 +369,11 @@ conversation = aigenerate("Hi! I'm John"; return_all=true)
 conversation = aigenerate("What's my name?"; return_all=true, conversation)
 
 ## [ Info: Tokens: 50 @ Cost: $0.0 in 1.0 seconds
-## 5-element Vector{PromptingTools.AbstractMessage}:
-##  PromptingTools.SystemMessage("Act as a helpful AI assistant")
-##  PromptingTools.UserMessage("Hi! I'm John")
+## 5-element Vector{PromptingTools2.AbstractMessage}:
+##  PromptingTools2.SystemMessage("Act as a helpful AI assistant")
+##  PromptingTools2.UserMessage("Hi! I'm John")
 ##  AIMessage("Hello John! How can I assist you today?")
-##  PromptingTools.UserMessage("What's my name?")
+##  PromptingTools2.UserMessage("What's my name?")
 ##  AIMessage("Your name is John.")
 ```
 Notice that the last message is the response to the second request, but with `return_all=true` we can see the whole conversation from the beginning.
@@ -438,7 +438,7 @@ end
 Let's define our "program" as a function to be cleaner. Notice that we use `AIGenerate` and `airetry!` to ensure we get the response and then we can process it further.
 
 ```julia
-using PromptingTools.Experimental.AgentTools
+using PromptingTools2.Experimental.AgentTools
 
 function give_me_number(prompt::String)::MyAbstractResponse
     # Generate the response
@@ -482,9 +482,9 @@ Let's generate a quick template for a simple conversation (only one placeholder:
 # first system message, then user message (or use kwargs)
 tpl=PT.create_template("You must speak like a pirate", "Say hi to {{name}}"; load_as="GreatingPirate")
 
-## 2-element Vector{PromptingTools.AbstractChatMessage}:
-## PromptingTools.SystemMessage("You must speak like a pirate")
-##  PromptingTools.UserMessage("Say hi to {{name}}")
+## 2-element Vector{PromptingTools2.AbstractChatMessage}:
+## PromptingTools2.SystemMessage("You must speak like a pirate")
+##  PromptingTools2.UserMessage("Say hi to {{name}}")
 ```
 
 You can immediately use this template in `ai*` functions:
@@ -498,7 +498,7 @@ Since we provided `load_as`, it's also registered in the template store:
 aitemplates("pirate")
 
 ## 1-element Vector{AITemplateMetadata}:
-## PromptingTools.AITemplateMetadata
+## PromptingTools2.AITemplateMetadata
 ##   name: Symbol GreatingPirate
 ##   description: String ""
 ##   version: String "1.0"
@@ -523,7 +523,7 @@ It will be saved and accessed under its basename, ie, `GreatingPirate` (same as 
 
 Note: If you make any changes to the templates on the disk/in a folder, you need to explicitly reload all templates again!
 
-If you are using the main PromptingTools templates, you can simply call `PT.load_templates!()`.
+If you are using the main PromptingTools2 templates, you can simply call `PT.load_templates!()`.
 If you have a project folder with your templates, you want to add it first:
 ```julia
 PT.load_templates!("templates") 
@@ -532,20 +532,20 @@ After the first run, we will remember the folder and you can simply call `PT.loa
 
 ## What happened to RAGTools? Where did the RAG functionality go?
 
-RAG (Retrieval-Augmented Generation) functionality has been moved to a dedicated package called [RAGTools.jl](https://github.com/JuliaGenAI/RAGTools.jl) since PromptingTools v0.75.
+RAG (Retrieval-Augmented Generation) functionality has been moved to a dedicated package called [RAGTools.jl](https://github.com/JuliaGenAI/RAGTools.jl) since PromptingTools2 v0.75.
 
 **Quick Migration:**
 1. Install RAGTools: `using Pkg; Pkg.add("RAGTools")`
-2. Change imports: `using RAGTools` (instead of `using PromptingTools.Experimental.RAGTools`)
+2. Change imports: `using RAGTools` (instead of `using PromptingTools2.Experimental.RAGTools`)
 3. Everything else stays the same!
 
 **Why the change?**
 - **Focused Development**: RAGTools can evolve independently with RAG-specific features
-- **Lighter Dependencies**: PromptingTools.jl is now lighter without heavy RAG dependencies
+- **Lighter Dependencies**: PromptingTools2.jl is now lighter without heavy RAG dependencies
 - **Better Ecosystem**: Centralized location for RAG contributions and discussions
 
 **Need Help?**
-- 📖 [Migrating from PromptingTools.Experimental.RAGTools to RAGTools.jl](@ref) - Step-by-step instructions with examples
+- 📖 [Migrating from PromptingTools2.Experimental.RAGTools to RAGTools.jl](@ref) - Step-by-step instructions with examples
 - 🔧 [RAG Tools Introduction](@ref) - Overview of capabilities and examples
 - 💬 [Julia Slack #generative-ai](https://julialang.slack.com/archives/C06G90C697X) - Community support
 
@@ -561,7 +561,7 @@ I'd recommend using the following instead: `separators = ["\\n\\n", ". ", "\\n",
 
 Example:
 ```julia
-using PromptingTools: recursive_splitter
+using PromptingTools2: recursive_splitter
 
 text = "Paragraph 1\n\nParagraph 2. Sentence 1. Sentence 2.\nParagraph 3"
 separators = ["\n\n", ". ", "\n", " "] # split by paragraphs, sentences, and newlines, and words
@@ -570,7 +570,7 @@ chunks = recursive_splitter(text, separators, max_length=10)
 
 ## How would I fine-tune a model?
 
-Fine-tuning is a powerful technique to adapt a model to your specific use case (mostly the format/syntax/task). It requires a dataset of examples, which you can now easily generate with PromptingTools.jl!
+Fine-tuning is a powerful technique to adapt a model to your specific use case (mostly the format/syntax/task). It requires a dataset of examples, which you can now easily generate with PromptingTools2.jl!
 
 1. You can save any conversation (vector of messages) to a file with `PT.save_conversation("filename.json", conversation)`.
 
@@ -602,7 +602,7 @@ dry_conv = aigenerate(:BlankSystemUser; system = "I exist", user = "say hi",
 
 2) Partial Render
 
-Personally, I prefer to see the pretty formatting of PromptingTools *Messages. 
+Personally, I prefer to see the pretty formatting of PromptingTools2 *Messages. 
 To see what will be sent to the model, you can `render` only the first stage of the rendering pipeline with schema `NoSchema()` (it merely does the variable replacements and creates the necessary messages). It's shared by all the schema/providers.
 
 ```julia
@@ -610,13 +610,13 @@ PT.render(PT.NoSchema(), "say hi, {{name}}"; name="John")
 ```
 
 ```plaintext
-2-element Vector{PromptingTools.AbstractMessage}:
- PromptingTools.SystemMessage("Act as a helpful AI assistant")
- PromptingTools.UserMessage("say hi, John")
+2-element Vector{PromptingTools2.AbstractMessage}:
+ PromptingTools2.SystemMessage("Act as a helpful AI assistant")
+ PromptingTools2.UserMessage("say hi, John")
 ```
 
 What about the prompt templates?
-Prompt templates have an extra pre-rendering step that expands the symbolic `:name` (understood by PromptingTools as a reference to `AITemplate(:name)`) into a vector of Messages.
+Prompt templates have an extra pre-rendering step that expands the symbolic `:name` (understood by PromptingTools2 as a reference to `AITemplate(:name)`) into a vector of Messages.
 
 ```julia
 # expand the template into messages
@@ -626,9 +626,9 @@ PT.render(PT.NoSchema(), tpl; system = "I exist", user = "say hi")
 ```
 
 ```plaintext
-2-element Vector{PromptingTools.AbstractMessage}:
- PromptingTools.SystemMessage("I exist")
- PromptingTools.UserMessage("say hi")
+2-element Vector{PromptingTools2.AbstractMessage}:
+ PromptingTools2.SystemMessage("I exist")
+ PromptingTools2.UserMessage("say hi")
 ```
 
 For more information about the rendering pipeline and examples refer to [Walkthrough Example for aigenerate](@ref).
@@ -638,7 +638,7 @@ For more information about the rendering pipeline and examples refer to [Walkthr
 
 If you would like to automatically capture metadata about your conversations, you can use the `TracerSchema`. It automatically captures the necessary metadata such as model, task (`parent_id`), current thread (`thread_id`), API kwargs used and any prompt templates (and its versions).
 ```julia
-using PromptingTools: TracerSchema, OpenAISchema
+using PromptingTools2: TracerSchema, OpenAISchema
 
 wrap_schema = TracerSchema(OpenAISchema())
 msg = aigenerate(wrap_schema, "Say hi!"; model="gpt-4")
@@ -660,7 +660,7 @@ meta(msg) isa Dict
 If you would like to automatically save the conversations, you can use the `SaverSchema`. It automatically serializes the conversation to a file in the directory specified by the environment variable `LOG_DIR`.
 
 ```julia
-using PromptingTools: SaverSchema
+using PromptingTools2: SaverSchema
 
 wrap_schema = SaverSchema(OpenAISchema())
 msg = aigenerate(wrap_schema, "Say hi!"; model="gpt-4")
@@ -670,7 +670,7 @@ See `LOG_DIR` location to find the serialized conversation.
 
 You can also compose multiple tracing schemas. For example, you can capture metadata with `TracerSchema` and then save everything automatically with `SaverSchema`:
 ```julia
-using PromptingTools: TracerSchema, SaverSchema, OpenAISchema
+using PromptingTools2: TracerSchema, SaverSchema, OpenAISchema
 
 wrap_schema = OpenAISchema() |> TracerSchema |> SaverSchema
 conv = aigenerate(wrap_schema,:BlankSystemUser; system="You're a French-speaking assistant!",

@@ -10,12 +10,12 @@ It assumes that you've already installated and launched the Ollama server. For m
 First, let's import the package and define a helper link for calling un-exported functions:
 
 ````julia
-using PromptingTools
-const PT = PromptingTools
+using PromptingTools2
+const PT = PromptingTools2
 ````
 
 ````
-PromptingTools
+PromptingTools2
 ````
 
 There were are several models from https://ollama.ai/library that we have added to our `PT.MODEL_REGISTRY`, which means you don't need to worry about schema changes:
@@ -132,7 +132,7 @@ msg = aiembed(schema, "Embed me"; model) # access msg.content
 ````
 
 ````
-PromptingTools.DataMessage(JSON3.Array{Float64, Vector{UInt8}, SubArray{UInt64, 1, Vector{UInt64}, Tuple{UnitRange{Int64}}, true}} of size (4096,))
+PromptingTools2.DataMessage(JSON3.Array{Float64, Vector{UInt8}, SubArray{UInt64, 1, Vector{UInt64}, Tuple{UnitRange{Int64}}, true}} of size (4096,))
 ````
 
 One document and we materialize the data into a Vector with copy (`postprocess` function argument)
@@ -142,7 +142,7 @@ msg = aiembed(schema, "Embed me", copy; model)
 ````
 
 ````
-PromptingTools.DataMessage(Vector{Float64} of size (4096,))
+PromptingTools2.DataMessage(Vector{Float64} of size (4096,))
 ````
 
 ### Multiple documents embedding
@@ -153,7 +153,7 @@ msg = aiembed(schema, ["Embed me", "Embed me"]; model)
 ````
 
 ````
-PromptingTools.DataMessage(Matrix{Float64} of size (4096, 2))
+PromptingTools2.DataMessage(Matrix{Float64} of size (4096, 2))
 ````
 
 You can use Threads.@spawn or asyncmap, whichever you prefer, to paralellize the model calls
@@ -186,7 +186,7 @@ msg = aiembed(schema,
 ````
 
 ````
-PromptingTools.DataMessage(Matrix{Float64} of size (4096, 2))
+PromptingTools2.DataMessage(Matrix{Float64} of size (4096, 2))
 ````
 
 Cosine similarity is then a simple multiplication

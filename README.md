@@ -69,10 +69,10 @@ For more practical examples, see the `examples/` folder and the [Advanced Exampl
 
 ## Table of Contents
 
-- [PromptingTools2.jl: "Your Daily Dose of AI Efficiency."](#promptingtools2jl-your-daily-dose-of-ai-efficiency)
+- [PromptingTools2.jl](#promptingtools2jl)
   - [Quick Start with `@ai_str` and Easy Templating](#quick-start-with-ai_str-and-easy-templating)
   - [Table of Contents](#table-of-contents)
-  - [Why PromptingTools2.jl](#why-promptingtoolsjl)
+  - [Why PromptingTools2.jl](#why-promptingtools2jl)
   - [Advanced Examples](#advanced-examples)
     - [`ai*` Functions Overview](#ai-functions-overview)
     - [Seamless Integration Into Your Workflow](#seamless-integration-into-your-workflow)
@@ -300,7 +300,7 @@ We offer a set of model aliases (eg, "gpt3", "gpt4", "gpt4t" -> the above GPT-4 
 Each `ai...` call first looks up the provided model name in the dictionary `PromptingTools2.MODEL_ALIASES`, so you can easily extend with your own aliases! 
 
 ```julia
-const PT = PromptingTools
+const PT = PromptingTools2
 PT.MODEL_ALIASES["gpt4t"] = "gpt-4-1106-preview"
 ```
 
@@ -518,7 +518,7 @@ Let's assume you have installed Ollama, downloaded a model, and it's running in 
 We can use it with the `aigenerate` function:
 
 ```julia
-const PT = PromptingTools
+const PT = PromptingTools2
 schema = PT.OllamaSchema() # notice the different schema!
 
 msg = aigenerate(schema, "Say hi!"; model="openhermes2.5-mistral")
@@ -559,7 +559,7 @@ It all just works, because we have registered the models in the `PromptingTools2
 Under the hood, we use a dedicated schema `MistralOpenAISchema` that leverages most of the OpenAI-specific code base, so you can always provide that explicitly as the first argument:
 
 ```julia
-const PT = PromptingTools
+const PT = PromptingTools2
 msg = aigenerate(PT.MistralOpenAISchema(), "Say Hi!"; model="mistral-tiny", api_key=ENV["MISTRAL_API_KEY"])
 ```
 As you can see, we can load your API key either from the ENV or via the Preferences.jl mechanism (see `?PREFERENCES` for more information).
@@ -621,7 +621,7 @@ msg = aigenerate(schema, "Count from 1 to 10, one number per line.";
 - **Chat Completions API** (default): Straightforward conversations, established integrations, maximum compatibility
 - **Responses API**: Complex agent workflows, tool use, reasoning models, state-heavy applications
 
-See the [FAQ](https://svilupp.github.io/PromptingTools2.jl/dev/frequently_asked_questions/#Why-use-the-Responses-API-instead-of-Chat-Completions?) for more details.
+See the [FAQ](https://svilupp.github.io/PromptingTools.jl/dev/frequently_asked_questions/#Why-use-the-Responses-API-instead-of-Chat-Completions?) for more details.
 
 ### Using Anthropic Models
 
@@ -669,7 +669,7 @@ Pkg.add(["Logfire", "DotEnv"])  # Install Logfire.jl to enable the extension
 using DotEnv
 DotEnv.load!()  # Load LOGFIRE_TOKEN and API keys from .env file
 
-using Logfire, PromptingTools
+using Logfire, PromptingTools2
 
 # 1. Configure Logfire (uses LOGFIRE_TOKEN env var, or pass token directly)
 Logfire.configure(service_name = "my-app")
@@ -710,13 +710,13 @@ See the [Logfire.jl documentation](https://svilupp.github.io/Logfire.jl/dev) and
 using Pkg
 Pkg.add("TextPrompts")
 
-using TextPrompts, PromptingTools
+using TextPrompts, PromptingTools2
 
 # Load prompt from file and format with placeholders
 prompt = load_prompt("prompts/system.txt")
 system_msg = prompt(; role = "Julia expert") |> SystemMessage
 
-# Use with PromptingTools
+# Use with PromptingTools2
 response = aigenerate([system_msg, UserMessage("How do macros work?")]; model = "gpt4om")
 ```
 
@@ -800,7 +800,7 @@ Eg, for OpenAI
 
 ```julia
 using PromptingTools2: render, SystemMessage, UserMessage
-PT = PromptingTools
+PT = PromptingTools2
 
 schema = PT.OpenAISchema() # also accessible as the default schema `PT.PROMPT_SCHEMA`
 conversation = conversation = [

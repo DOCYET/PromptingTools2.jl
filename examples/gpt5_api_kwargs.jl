@@ -1,4 +1,4 @@
-using PromptingTools
+using PromptingTools2
 
 # Demonstrates GPT-5-specific kwargs for controlling verbosity and reasoning effort
 

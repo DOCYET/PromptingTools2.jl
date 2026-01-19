@@ -1,9 +1,9 @@
 # Reference for AgentTools
 
 ```@index
-Modules = [PromptingTools.Experimental.AgentTools]
+Modules = [PromptingTools2.Experimental.AgentTools]
 ```
 
 ```@autodocs
-Modules = [PromptingTools.Experimental.AgentTools]
+Modules = [PromptingTools2.Experimental.AgentTools]
 ```

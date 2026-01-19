@@ -22,7 +22,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Architecture
 
-PromptingTools.jl is a Julia package for streamlined interaction with Large Language Models (LLMs). The architecture is designed around three core concepts:
+PromptingTools2.jl is a Julia package for streamlined interaction with Large Language Models (LLMs). The architecture is designed around three core concepts:
 
 ### Core Components
 

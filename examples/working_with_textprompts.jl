@@ -1,7 +1,7 @@
-# Prompt Management with TextPrompts.jl - PromptingTools Integration
+# Prompt Management with TextPrompts.jl - PromptingTools2 Integration
 #
 # This example shows how to manage prompts as text files with metadata
-# and integrate them with PromptingTools.jl for clean, versioned workflows.
+# and integrate them with PromptingTools2.jl for clean, versioned workflows.
 #
 # TextPrompts.jl is part of a cross-language ecosystem - the same prompt files
 # work with Python (textprompts) and TypeScript (@anthropic/textprompts) too!
@@ -23,8 +23,8 @@
 # Run: julia --project=. examples/working_with_textprompts.jl
 
 using TextPrompts
-using PromptingTools
-using PromptingTools: SystemMessage, UserMessage
+using PromptingTools2
+using PromptingTools2: SystemMessage, UserMessage
 
 # Get the examples directory path
 examples_dir = @__DIR__
@@ -47,7 +47,7 @@ println("  User: ", user_template.meta.title)
 println("  System placeholders: ", system_template.placeholders)
 println("  User placeholders: ", user_template.placeholders)
 
-# Format templates and pipe to PromptingTools message types
+# Format templates and pipe to PromptingTools2 message types
 system_msg = system_template(; role = "Julia expert", style = "concise") |> SystemMessage
 user_msg = user_template(; task = "explain how macros work in Julia") |> UserMessage
 

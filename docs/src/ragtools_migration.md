@@ -1,13 +1,13 @@
-# Migrating from PromptingTools.Experimental.RAGTools to RAGTools.jl
+# Migrating from PromptingTools2.Experimental.RAGTools to RAGTools.jl
 
 ## Overview
 
-RAG (Retrieval-Augmented Generation) functionality has been moved from `PromptingTools.Experimental.RAGTools` to a dedicated package [RAGTools.jl](https://github.com/JuliaGenAI/RAGTools.jl). This migration provides better maintainability, faster development cycles, and a more focused feature set for RAG workflows.
+RAG (Retrieval-Augmented Generation) functionality has been moved from `PromptingTools2.Experimental.RAGTools` to a dedicated package [RAGTools.jl](https://github.com/JuliaGenAI/RAGTools.jl). This migration provides better maintainability, faster development cycles, and a more focused feature set for RAG workflows.
 
 ## Why the Migration?
 
 - **Focused Development**: RAGTools.jl can evolve independently with RAG-specific features
-- **Reduced Dependencies**: PromptingTools.jl becomes lighter and you won't have to import 4 packages to trigger the package extensions!
+- **Reduced Dependencies**: PromptingTools2.jl becomes lighter and you won't have to import 4 packages to trigger the package extensions!
 - **Better Testing**: Dedicated testing and CI/CD for RAG functionality
 - **Community**: Centralized location for RAG-related contributions and discussions
 
@@ -26,8 +26,8 @@ The migration is straightforward - you only need to change your import statement
 
 ```julia
 # Old way (deprecated):
-using PromptingTools.Experimental.RAGTools
-const RT = PromptingTools.Experimental.RAGTools
+using PromptingTools2.Experimental.RAGTools
+const RT = PromptingTools2.Experimental.RAGTools
 
 # New way:
 using RAGTools
@@ -45,10 +45,10 @@ Here's a simple example showing the migration:
 ### Before (Old Code)
 ```julia
 using LinearAlgebra, SparseArrays, Unicode
-using PromptingTools
-using PromptingTools.Experimental.RAGTools
-const PT = PromptingTools
-const RT = PromptingTools.Experimental.RAGTools
+using PromptingTools2
+using PromptingTools2.Experimental.RAGTools
+const PT = PromptingTools2
+const RT = PromptingTools2.Experimental.RAGTools
 
 # Sample documents
 documents = ["Julia is a high-level programming language.", "The sky is blue on a clear day."]
@@ -60,9 +60,9 @@ answer = airag(index; question = "What is Julia?")
 
 ### After (Migrated Code)
 ```julia
-using PromptingTools
+using PromptingTools2
 using RAGTools  # Only this line changed!
-const PT = PromptingTools
+const PT = PromptingTools2
 const RT = RAGTools  # And this line changed!
 
 # Sample documents
@@ -79,7 +79,7 @@ Here's a complete example using the new RAGTools.jl package:
 
 ```julia
 using RAGTools
-using PromptingTools
+using PromptingTools2
 
 # Create sample documents
 documents = [
@@ -141,6 +141,6 @@ Pkg.add("RAGTools")
 
 ## Timeline
 
-- **Now**: The experimental module has been completely removed from PromptingTools. All RAG functionality is now exclusively available in RAGTools.jl
+- **Now**: The experimental module has been completely removed from PromptingTools2. All RAG functionality is now exclusively available in RAGTools.jl
 
 Migrate at your convenience, but sooner is better to avoid any future breaking changes!

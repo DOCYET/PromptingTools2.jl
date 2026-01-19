@@ -1,15 +1,15 @@
 # Custom APIs
 
-PromptingTools allows you to use any OpenAI-compatible API (eg, MistralAI), including a locally hosted one like the server from `llama.cpp`.
+PromptingTools2 allows you to use any OpenAI-compatible API (eg, MistralAI), including a locally hosted one like the server from `llama.cpp`.
 
 ````julia
-using PromptingTools
-const PT = PromptingTools
+using PromptingTools2
+const PT = PromptingTools2
 ````
 
 ## Using MistralAI
 
-Mistral models have long been dominating the open-source space. They are now available via their API, so you can use them with PromptingTools.jl!
+Mistral models have long been dominating the open-source space. They are now available via their API, so you can use them with PromptingTools2.jl!
 
 ```julia
 msg = aigenerate("Say hi!"; model="mistral-tiny")
@@ -17,12 +17,12 @@ msg = aigenerate("Say hi!"; model="mistral-tiny")
 # AIMessage("Hello there! I'm here to help answer any questions you might have, or assist you with tasks to the best of my abilities. How can I be of service to you today? If you have a specific question, feel free to ask and I'll do my best to provide accurate and helpful information. If you're looking for general assistance, I can help you find resources or information on a variety of topics. Let me know how I can help.")
 ```
 
-It all just works, because we have registered the models in the `PromptingTools.MODEL_REGISTRY`! There are currently 4 models available: `mistral-tiny`, `mistral-small`, `mistral-medium`, `mistral-embed`.
+It all just works, because we have registered the models in the `PromptingTools2.MODEL_REGISTRY`! There are currently 4 models available: `mistral-tiny`, `mistral-small`, `mistral-medium`, `mistral-embed`.
 
 Under the hood, we use a dedicated schema `MistralOpenAISchema` that leverages most of the OpenAI-specific code base, so you can always provide that explicitly as the first argument:
 
 ```julia
-const PT = PromptingTools
+const PT = PromptingTools2
 msg = aigenerate(PT.MistralOpenAISchema(), "Say Hi!"; model="mistral-tiny", api_key=ENV["MISTRAL_API_KEY"])
 ```
 As you can see, we can load your API key either from the ENV or via the Preferences.jl mechanism (see `?PREFERENCES` for more information).
@@ -32,7 +32,7 @@ As you can see, we can load your API key either from the ENV or via the Preferen
 MistralAI are not the only ones who mimic the OpenAI API!
 There are many other exciting providers, eg, [Perplexity.ai](https://docs.perplexity.ai/), [Fireworks.ai](https://app.fireworks.ai/).
 
-As long as they are compatible with the OpenAI API (eg, sending `messages` with `role` and `content` keys), you can use them with PromptingTools.jl by using `schema = CustomOpenAISchema()`:
+As long as they are compatible with the OpenAI API (eg, sending `messages` with `role` and `content` keys), you can use them with PromptingTools2.jl by using `schema = CustomOpenAISchema()`:
 
 ```julia
 # Set your API key and the necessary base URL for the API
@@ -59,7 +59,7 @@ Start your server in a command line (`-m` refers to the model file, `-c` is the 
 ./server -m models/mixtral-8x7b-instruct-v0.1.Q4_K_M.gguf -c 2048 -ngl 99
 ```
 
-Then simply access it via PromptingTools:
+Then simply access it via PromptingTools2:
 
 ```julia
 msg = aigenerate(PT.CustomOpenAISchema(), "Count to 5 and say hi!"; api_kwargs=(; url="http://localhost:8080/v1"))
@@ -70,7 +70,7 @@ msg = aigenerate(PT.CustomOpenAISchema(), "Count to 5 and say hi!"; api_kwargs=(
 
 ## Using Databricks Foundation Models
 
-You can also use the Databricks Foundation Models API with PromptingTools.jl. 
+You can also use the Databricks Foundation Models API with PromptingTools2.jl. 
 It requires you to set ENV variables `DATABRICKS_API_KEY` (often referred to as "DATABRICKS TOKEN") and `DATABRICKS_HOST`.
 
 The long way to use it is:
@@ -101,7 +101,7 @@ Find more information [here](https://docs.databricks.com/en/machine-learning/fou
 
 ## Using Together.ai
 
-You can also use the Together.ai API with PromptingTools.jl.
+You can also use the Together.ai API with PromptingTools2.jl.
 It requires you to set ENV variable `TOGETHER_API_KEY`.
 
 The corresponding schema is `TogetherOpenAISchema`, but we have registered one model for you, so you can use it as usual.
@@ -122,7 +122,7 @@ Note: You can register the model with `PT.register_model!` and use it as usual.
 
 ## Using Fireworks.ai
 
-You can also use the Fireworks.ai API with PromptingTools.jl.
+You can also use the Fireworks.ai API with PromptingTools2.jl.
 It requires you to set ENV variable `FIREWORKS_API_KEY`.
 
 The corresponding schema is `FireworksOpenAISchema`, but we have registered one model for you, so you can use it as usual.

@@ -1,12 +1,12 @@
 ```@meta
-CurrentModule = PromptingTools
+CurrentModule = PromptingTools2
 ```
 
 # Coverage of Model Providers
 
-PromptingTools.jl routes AI calls through the use of subtypes of AbstractPromptSchema, which determine how data is formatted and where it is sent. (For example, OpenAI models have the corresponding subtype AbstractOpenAISchema, having the corresponding schemas - OpenAISchema, CustomOpenAISchema, etc.) This ensures that the data is correctly formatted for the specific AI model provider. 
+PromptingTools2.jl routes AI calls through the use of subtypes of AbstractPromptSchema, which determine how data is formatted and where it is sent. (For example, OpenAI models have the corresponding subtype AbstractOpenAISchema, having the corresponding schemas - OpenAISchema, CustomOpenAISchema, etc.) This ensures that the data is correctly formatted for the specific AI model provider. 
 
-Below is an overview of the model providers supported by PromptingTools.jl, along with the corresponding schema information.
+Below is an overview of the model providers supported by PromptingTools2.jl, along with the corresponding schema information.
 
 | Abstract Schema         | Schema                    | Model Provider                         | aigenerate | aiembed | aiextract | aiscan | aiimage | aiclassify |
 |-------------------------|---------------------------|----------------------------------------|------------|---------|-----------|--------|---------|------------|
@@ -35,4 +35,4 @@ Below is an overview of the model providers supported by PromptingTools.jl, alon
 
 **Note 2:** The `aiscan` and `aiimage` functions rely on specific endpoints being implemented by the provider. Ensure that the provider you choose supports these functionalities.
 
-For more detailed explanations of the functions and schema information, refer to [How It Works](https://siml.earth/PromptingTools.jl/dev/how_it_works#ai*-Functions-Overview).
+For more detailed explanations of the functions and schema information, refer to [How It Works](https://siml.earth/PromptingTools2.jl/dev/how_it_works#ai*-Functions-Overview).

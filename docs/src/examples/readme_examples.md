@@ -32,7 +32,7 @@ Optional keyword arguments in `ai*` tend to be:
 
 In addition to the above list of `ai*` functions, you can also use the **"lazy" counterparts** of these functions from the experimental AgentTools module.
 ```julia
-using PromptingTools.Experimental.AgentTools
+using PromptingTools2.Experimental.AgentTools
 ```
 
 For example, `AIGenerate()` will create a lazy instance of `aigenerate`. It is an instance of `AICall` with `aigenerate` as its ai function.
@@ -83,7 +83,7 @@ msg = aigenerate("Say hello to {{name}}!", name="World")
 The more complex prompts are effectively a conversation (a set of messages), where you can have messages from three entities: System, User, AI Assistant. We provide the corresponding types for each of them: `SystemMessage`, `UserMessage`, `AIMessage`. 
 
 ```julia
-using PromptingTools: SystemMessage, UserMessage
+using PromptingTools2: SystemMessage, UserMessage
 
 conversation = [
     SystemMessage("You're master Yoda from Star Wars trying to help the user become a Jedi."),
@@ -126,7 +126,7 @@ Find available templates with `aitemplates`:
 tmps = aitemplates("JuliaExpertAsk")
 # Will surface one specific template
 # 1-element Vector{AITemplateMetadata}:
-# PromptingTools.AITemplateMetadata
+# PromptingTools2.AITemplateMetadata
 #   name: Symbol JuliaExpertAsk
 #   description: String "For asking questions about Julia language. Placeholders: `ask`"
 #   version: String "1"
@@ -155,10 +155,10 @@ I have my selected template, how do I use it? Just use the "name" in `aigenerate
 
 You can inspect any template by "rendering" it (this is what the LLM will see):
 ```julia
-julia> AITemplate(:JudgeIsItTrue) |> PromptingTools.render
+julia> AITemplate(:JudgeIsItTrue) |> PromptingTools2.render
 ```
 
-See more examples in the [Examples](https://github.com/svilupp/PromptingTools.jl/tree/main/examples) folder.
+See more examples in the [Examples](https://github.com/DOCYET/PromptingTools2.jl/tree/main/examples) folder.
 
 ## Asynchronous Execution
 
@@ -177,10 +177,10 @@ Certain tasks require more powerful models. All user-facing functions have a key
 
 We offer a set of model aliases (eg, "gpt3", "gpt4", "gpt4t" -> the above GPT-4 Turbo, etc.) that can be used instead. 
 
-Each `ai...` call first looks up the provided model name in the dictionary `PromptingTools.MODEL_ALIASES`, so you can easily extend with your own aliases! 
+Each `ai...` call first looks up the provided model name in the dictionary `PromptingTools2.MODEL_ALIASES`, so you can easily extend with your own aliases! 
 
 ```julia
-const PT = PromptingTools
+const PT = PromptingTools2
 PT.MODEL_ALIASES["gpt4t"] = "gpt-4-1106-preview"
 ```
 
@@ -294,7 +294,7 @@ msg.content.measurements
 #  MyMeasurement(19, 190, nothing)
 ```
 
-There is even a wrapper to help you catch errors together with helpful explanations on why parsing failed. See `?PromptingTools.MaybeExtract` for more information.
+There is even a wrapper to help you catch errors together with helpful explanations on why parsing failed. See `?PromptingTools2.MaybeExtract` for more information.
 
 ## OCR and Image Comprehension
 
@@ -330,7 +330,7 @@ msg.content |> Markdown.parse
 
 This is an experimental feature, so you have to import it explicitly:
 ```julia
-using PromptingTools.Experimental.AgentTools
+using PromptingTools2.Experimental.AgentTools
 ```
 
 This module offers "lazy" counterparts to the `ai...` functions, so you can use them in a more controlled way, eg, `aigenerate` -> `AIGenerate` (notice the CamelCase), which has exactly the same arguments except it generates only when `run!` is called.
@@ -398,7 +398,7 @@ Let's assume you have installed Ollama, downloaded a model, and it's running in 
 We can use it with the `aigenerate` function:
 
 ```julia
-const PT = PromptingTools
+const PT = PromptingTools2
 schema = PT.OllamaManagedSchema() # notice the different schema!
 
 msg = aigenerate(schema, "Say hi!"; model="openhermes2.5-mistral")
@@ -420,7 +420,7 @@ If you're getting errors, check that Ollama is running - see the [Setup Guide fo
 
 ## Using MistralAI API and other OpenAI-compatible APIs
 
-Mistral models have long been dominating the open-source space. They are now available via their API, so you can use them with PromptingTools.jl!
+Mistral models have long been dominating the open-source space. They are now available via their API, so you can use them with PromptingTools2.jl!
 
 ```julia
 msg = aigenerate("Say hi!"; model="mistral-tiny")
@@ -428,18 +428,18 @@ msg = aigenerate("Say hi!"; model="mistral-tiny")
 # AIMessage("Hello there! I'm here to help answer any questions you might have, or assist you with tasks to the best of my abilities. How can I be of service to you today? If you have a specific question, feel free to ask and I'll do my best to provide accurate and helpful information. If you're looking for general assistance, I can help you find resources or information on a variety of topics. Let me know how I can help.")
 ```
 
-It all just works, because we have registered the models in the `PromptingTools.MODEL_REGISTRY`! There are currently 4 models available: `mistral-tiny`, `mistral-small`, `mistral-medium`, `mistral-embed`.
+It all just works, because we have registered the models in the `PromptingTools2.MODEL_REGISTRY`! There are currently 4 models available: `mistral-tiny`, `mistral-small`, `mistral-medium`, `mistral-embed`.
 
 Under the hood, we use a dedicated schema `MistralOpenAISchema` that leverages most of the OpenAI-specific code base, so you can always provide that explicitly as the first argument:
 
 ```julia
-const PT = PromptingTools
+const PT = PromptingTools2
 msg = aigenerate(PT.MistralOpenAISchema(), "Say Hi!"; model="mistral-tiny", api_key=ENV["MISTRAL_API_KEY"])
 ```
 As you can see, we can load your API key either from the ENV or via the Preferences.jl mechanism (see `?PREFERENCES` for more information).
 
 But MistralAI are not the only ones! There are many other exciting providers, eg, [Perplexity.ai](https://docs.perplexity.ai/), [Fireworks.ai](https://app.fireworks.ai/).
-As long as they are compatible with the OpenAI API (eg, sending `messages` with `role` and `content` keys), you can use them with PromptingTools.jl by using `schema = CustomOpenAISchema()`:
+As long as they are compatible with the OpenAI API (eg, sending `messages` with `role` and `content` keys), you can use them with PromptingTools2.jl by using `schema = CustomOpenAISchema()`:
 
 ```julia
 # Set your API key and the necessary base URL for the API

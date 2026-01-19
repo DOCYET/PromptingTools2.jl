@@ -6,8 +6,8 @@
 #
 # The Responses API is used by reasoning models like `gpt-5`, `o3`, and code models like `gpt-5.1-codex`.
 
-using PromptingTools
-const PT = PromptingTools
+using PromptingTools2
+const PT = PromptingTools2
 
 # Get the schema for Responses API
 schema = PT.OpenAIResponseSchema()
@@ -131,7 +131,7 @@ println("Turn 3: ", turn3.content)
 # Extract structured data into Julia types using JSON schema output.
 # Equivalent to Python's `client.responses.parse()` with Pydantic models.
 #
-# Uses existing PromptingTools utilities: `tool_call_signature` for schema generation
+# Uses existing PromptingTools2 utilities: `tool_call_signature` for schema generation
 # and `parse_tool` for parsing.
 
 # Define the structure to extract
@@ -214,7 +214,7 @@ println("Usage: ", response.extras[:usage])
 
 # ## 10. Using with Templates
 #
-# Works with PromptingTools templates:
+# Works with PromptingTools2 templates:
 tpl = PT.render(AITemplate(:BlankSystemUser))
 response = aigenerate(schema, tpl;
     system = "You are a helpful coding assistant specialized in Julia.",
@@ -230,7 +230,7 @@ println("Template response: ", response.content)
 # Stream responses in real-time for better interactivity.
 # Uses `OpenAIResponsesStream` flavor from StreamCallbacks.jl.
 
-using PromptingTools: StreamCallback
+using PromptingTools2: StreamCallback
 
 # Basic streaming to stdout - see tokens appear as they're generated
 println("\n=== Streaming to stdout ===")

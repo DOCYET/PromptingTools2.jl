@@ -1,5 +1,5 @@
 ```@meta
-CurrentModule = PromptingTools.Experimental.APITools
+CurrentModule = PromptingTools2.Experimental.APITools
 ```
 
 # APITools Introduction
@@ -9,7 +9,7 @@ CurrentModule = PromptingTools.Experimental.APITools
 Import the module as follows:
 
 ```julia
-using PromptingTools.Experimental.APITools
+using PromptingTools2.Experimental.APITools
 ```
 
 ## Highlights

@@ -442,7 +442,7 @@ JSON schema. For multi-type extraction (union of structs), use the Chat Completi
 
 # Example
 ```julia
-using PromptingTools
+using PromptingTools2
 
 # Define the structure to extract
 struct CalendarEvent

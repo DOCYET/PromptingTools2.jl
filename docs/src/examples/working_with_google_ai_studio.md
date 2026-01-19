@@ -12,13 +12,13 @@ We'll need `GoogleGenAI` package:
 using Pkg; Pkg.add("GoogleGenAI")
 ````
 
-You can now use the Gemini-1.0-Pro model like any other model in PromptingTools. We **only support `aigenerate`** at the moment.
+You can now use the Gemini-1.0-Pro model like any other model in PromptingTools2. We **only support `aigenerate`** at the moment.
 
-Let's import PromptingTools:
+Let's import PromptingTools2:
 
 ````julia
-using PromptingTools
-const PT = PromptingTools
+using PromptingTools2
+const PT = PromptingTools2
 ````
 
 ## Text Generation with aigenerate

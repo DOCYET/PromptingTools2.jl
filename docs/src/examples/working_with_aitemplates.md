@@ -9,12 +9,12 @@ This file contains examples of how to work with AITemplate(s).
 First, let's import the package and define a helper link for calling un-exported functions:
 
 ````julia
-using PromptingTools
-const PT = PromptingTools
+using PromptingTools2
+const PT = PromptingTools2
 ````
 
 ````
-PromptingTools
+PromptingTools2
 ````
 
 LLM responses are only as good as the prompts you give them. However, great prompts take long time to write -- AITemplate are a way to re-use great prompts!
@@ -71,7 +71,7 @@ tmps = aitemplates("JuliaExpertAsk")
 
 ````
 1-element Vector{AITemplateMetadata}:
-PromptingTools.AITemplateMetadata
+PromptingTools2.AITemplateMetadata
   name: Symbol JuliaExpertAsk
   description: String "For asking questions about Julia language. Placeholders: `ask`"
   version: String "1"
@@ -101,9 +101,9 @@ msgs = PT.render(AITemplate(:JuliaExpertAsk))
 ````
 
 ````
-2-element Vector{PromptingTools.AbstractChatMessage}:
- PromptingTools.SystemMessage("You are a world-class Julia language programmer with the knowledge of the latest syntax. Your communication is brief and concise. You're precise and answer only when you're confident in the high quality of your answer.")
- PromptingTools.UserMessage{String}("# Question\n\n{{ask}}", [:ask], :usermessage)
+2-element Vector{PromptingTools2.AbstractChatMessage}:
+ PromptingTools2.SystemMessage("You are a world-class Julia language programmer with the knowledge of the latest syntax. Your communication is brief and concise. You're precise and answer only when you're confident in the high quality of your answer.")
+ PromptingTools2.UserMessage{String}("# Question\n\n{{ask}}", [:ask], :usermessage)
 ````
 
 Now, you know exactly what's in the template!
@@ -118,15 +118,15 @@ tpl = [PT.SystemMessage("You are a world-class Julia language programmer with th
 ````
 
 ````
-2-element Vector{PromptingTools.AbstractChatMessage}:
- PromptingTools.SystemMessage("You are a world-class Julia language programmer with the knowledge of the latest syntax. You're also a senior Data Scientist and proficient in data analysis in Julia. Your communication is brief and concise. You're precise and answer only when you're confident in the high quality of your answer.")
- PromptingTools.UserMessage{String}("# Question\n\n{{ask}}", [:ask], :usermessage)
+2-element Vector{PromptingTools2.AbstractChatMessage}:
+ PromptingTools2.SystemMessage("You are a world-class Julia language programmer with the knowledge of the latest syntax. You're also a senior Data Scientist and proficient in data analysis in Julia. Your communication is brief and concise. You're precise and answer only when you're confident in the high quality of your answer.")
+ PromptingTools2.UserMessage{String}("# Question\n\n{{ask}}", [:ask], :usermessage)
 ````
 
 Templates are saved in the `templates` directory of the package. Name of the file will become the template name (eg, call `:JuliaDataExpertAsk`)
 
 ````julia
-filename = joinpath(pkgdir(PromptingTools),
+filename = joinpath(pkgdir(PromptingTools2),
     "templates",
     "persona-task",
     "JuliaDataExpertAsk_123.json")

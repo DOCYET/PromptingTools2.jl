@@ -1,6 +1,6 @@
 # Observability with Logfire.jl
 
-[Logfire.jl](https://github.com/svilupp/Logfire.jl) provides OpenTelemetry-based observability for your LLM applications built with PromptingTools.jl. It automatically traces all your AI calls with detailed information about tokens, costs, messages, and latency.
+[Logfire.jl](https://github.com/svilupp/Logfire.jl) provides OpenTelemetry-based observability for your LLM applications built with PromptingTools2.jl. It automatically traces all your AI calls with detailed information about tokens, costs, messages, and latency.
 
 ## Why Logfire.jl?
 
@@ -25,7 +25,7 @@ All traces flow to the same [Pydantic Logfire](https://pydantic.dev/logfire) das
 
 ## Installation
 
-Logfire.jl is a separate package that provides a PromptingTools extension. Install it along with DotEnv for loading secrets:
+Logfire.jl is a separate package that provides a PromptingTools2 extension. Install it along with DotEnv for loading secrets:
 
 ```julia
 using Pkg
@@ -40,7 +40,7 @@ The extension is loaded automatically when both packages are present - no additi
 using DotEnv
 DotEnv.load!()  # Load LOGFIRE_TOKEN and API keys from .env file
 
-using Logfire, PromptingTools
+using Logfire, PromptingTools2
 
 # 1. Configure Logfire (uses LOGFIRE_TOKEN env var, or pass token directly)
 Logfire.configure(service_name = "my-app")
@@ -48,7 +48,7 @@ Logfire.configure(service_name = "my-app")
 # 2. Instrument all registered models - wraps them with tracing schema
 Logfire.instrument_promptingtools!()
 
-# 3. Use PromptingTools as normal - traces are automatic!
+# 3. Use PromptingTools2 as normal - traces are automatic!
 aigenerate("What is 2 + 2?"; model = "gpt4om")
 ```
 
@@ -74,7 +74,7 @@ Each AI call creates a span with:
 
 ## Extras Field Reference
 
-PromptingTools populates `AIMessage.extras` with detailed metadata that Logfire.jl maps to OpenTelemetry GenAI semantic convention attributes. The fields use unified naming across providers for consistency.
+PromptingTools2 populates `AIMessage.extras` with detailed metadata that Logfire.jl maps to OpenTelemetry GenAI semantic convention attributes. The fields use unified naming across providers for consistency.
 
 ### Provider Metadata
 
@@ -123,7 +123,7 @@ For debugging or advanced use cases, the original nested structures are preserve
 ### Example: Accessing Extras
 
 ```julia
-using PromptingTools
+using PromptingTools2
 
 msg = aigenerate("What is 2+2?"; model="gpt4om")
 
@@ -150,7 +150,7 @@ You don't have to instrument all models. For selective tracing, wrap only specif
 Logfire.instrument_promptingtools_model!("my-local-llm")
 ```
 
-This reuses the model's registered PromptingTools schema, so provider-specific behavior is preserved.
+This reuses the model's registered PromptingTools2 schema, so provider-specific behavior is preserved.
 
 ## Alternative Backends
 
@@ -179,7 +179,7 @@ Logfire.configure(
 )
 
 Logfire.instrument_promptingtools!()
-# Now use PromptingTools normally - traces go to Jaeger
+# Now use PromptingTools2 normally - traces go to Jaeger
 ```
 
 View traces at: http://localhost:16686
@@ -204,14 +204,14 @@ While you can use any OTLP-compatible backend, we strongly recommend [Pydantic L
 
 ## Example
 
-See the full example at [`examples/observability_with_logfire.jl`](https://github.com/svilupp/PromptingTools.jl/blob/main/examples/observability_with_logfire.jl).
+See the full example at [`examples/observability_with_logfire.jl`](https://github.com/DOCYET/PromptingTools2.jl/blob/main/examples/observability_with_logfire.jl).
 
 ## Combining with TextPrompts.jl
 
 For a complete LLM workflow, combine Logfire.jl with [TextPrompts.jl](prompt_management_textprompts.md) for prompt management:
 
 ```julia
-using TextPrompts, PromptingTools, Logfire
+using TextPrompts, PromptingTools2, Logfire
 
 Logfire.configure(service_name = "my-app")
 Logfire.instrument_promptingtools!()

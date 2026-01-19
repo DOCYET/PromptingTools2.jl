@@ -106,7 +106,7 @@ ai"Say hi!"local
 aigenerate("Say hi!"; model="local")
 
 # Or set schema explicitly
-const PT = PromptingTools
+const PT = PromptingTools2
 msg = aigenerate(PT.LocalServerOpenAISchema(), "Say hi!")
 ```
 
@@ -124,7 +124,7 @@ using Preferences
 set_preferences!("LOCAL_SERVER"=>"http://127.0.0.1:10897/v1")
 
 # Or if it's a temporary fix, just change the variable `LOCAL_SERVER`:
-const PT = PromptingTools
+const PT = PromptingTools2
 PT.LOCAL_SERVER = "http://127.0.0.1:10897/v1"
 ```
 

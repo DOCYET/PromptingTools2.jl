@@ -1,15 +1,15 @@
-# PromptingTools.jl Cheat Sheet
+# PromptingTools2.jl Cheat Sheet
 
-PromptingTools.jl is a Julia package for easy interaction with AI language models. It provides convenient macros and functions for text generation, data extraction, and more.
+PromptingTools2.jl is a Julia package for easy interaction with AI language models. It provides convenient macros and functions for text generation, data extraction, and more.
 
 ## Installation and Setup
 
 ```julia
-# Install and set up PromptingTools.jl with your API key
+# Install and set up PromptingTools2.jl with your API key
 using Pkg
-Pkg.add("PromptingTools")
-using PromptingTools
-const PT = PromptingTools # Optional alias for convenience
+Pkg.add("PromptingTools2")
+using PromptingTools2
+const PT = PromptingTools2 # Optional alias for convenience
 
 # Set OpenAI API key (or use ENV["OPENAI_API_KEY"])
 PT.set_preferences!("OPENAI_API_KEY" => "your-api-key")
@@ -198,7 +198,7 @@ tmps = aitemplates("Julia")
 msg = aigenerate(:JuliaExpertAsk; ask = "How do I add packages?")
 
 # Inspect the content of a template
-AITemplate(:JudgeIsItTrue) |> PromptingTools.render
+AITemplate(:JudgeIsItTrue) |> PromptingTools2.render
 
 # Use a template with a single variable
 aigenerate("Say hello to {{name}}!", name = "World")
@@ -254,7 +254,7 @@ msg = aigenerate(schema, prompt;
 
 ```julia
 # Import experimental features
-using PromptingTools.Experimental.AgentTools
+using PromptingTools2.Experimental.AgentTools
 
 # Use lazy evaluation for deferred execution
 out = AIGenerate("Say hi!"; model = "gpt4t")

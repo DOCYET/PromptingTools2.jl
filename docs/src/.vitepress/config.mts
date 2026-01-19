@@ -70,7 +70,7 @@ export default defineConfig({
       { text: 'RAG', link: '/prompts/RAG' }]
       },
       { text: 'Reference', items: [
-      { text: 'PromptingTools.jl', link: '/reference' },
+      { text: 'PromptingTools2.jl', link: '/reference' },
       { text: 'Experimental Modules', link: '/reference_experimental' },
       { text: 'AgentTools', link: '/reference_agenttools' },
       { text: 'APITools', link: '/reference_apitools' }]
@@ -109,7 +109,7 @@ export default defineConfig({
       { text: 'RAG', link: '/prompts/RAG' }]
         },
       { text: 'Reference', collapsed: true, items: [
-      { text: 'PromptingTools.jl', link: '/reference' },
+      { text: 'PromptingTools2.jl', link: '/reference' },
       { text: 'Experimental Modules', link: '/reference_experimental' },
       { text: 'AgentTools', link: '/reference_agenttools' },
       { text: 'APITools', link: '/reference_apitools' }]

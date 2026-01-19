@@ -6,12 +6,12 @@
 # If you're not familiar with "RAG", start with this [article](https://towardsdatascience.com/add-your-own-data-to-an-llm-using-retrieval-augmented-generation-rag-b1958bf56a5a).
 
 ## Imports
-using PromptingTools
+using PromptingTools2
 ## Note: RAGTools has been moved to a dedicated package RAGTools.jl
 using RAGTools
 using JSON3, Serialization, DataFramesMeta
 using Statistics: mean
-const PT = PromptingTools
+const PT = PromptingTools2
 const RT = RAGTools
 
 # ## RAG in Two Lines

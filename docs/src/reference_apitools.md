@@ -1,9 +1,9 @@
 # Reference for APITools
 
 ```@index
-Modules = [PromptingTools.Experimental.APITools]
+Modules = [PromptingTools2.Experimental.APITools]
 ```
 
 ```@autodocs
-Modules = [PromptingTools.Experimental.APITools]
+Modules = [PromptingTools2.Experimental.APITools]
 ```

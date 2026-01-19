@@ -8,8 +8,8 @@
 
 # We will need to provide a custom "provider" and custom methods for `OpenAI.jl` to override how it builds the AUTH headers and URL.
 
-using PromptingTools
-const PT = PromptingTools
+using PromptingTools2
+const PT = PromptingTools2
 using HTTP
 using JSON3
 
@@ -34,7 +34,7 @@ function PT.OpenAI.auth_header(
     ["Content-Type" => "application/json", "Extra-custom-authorization" => api_key]
 end
 
-## PromptingTools.jl work
+## PromptingTools2.jl work
 # Define a custom schema
 struct MyCustomSchema <: PT.AbstractOpenAISchema end
 
@@ -63,9 +63,9 @@ end
 
 ## Model registration
 ## Any alias you like (can be many)
-PromptingTools.MODEL_ALIASES["myprecious"] = "custom-model-xyz"
+PromptingTools2.MODEL_ALIASES["myprecious"] = "custom-model-xyz"
 ## Register the exact model name to send to your API
-PromptingTools.register_model!(;
+PromptingTools2.register_model!(;
     name = "custom-model-xyz",
     schema = MyCustomSchema())
 

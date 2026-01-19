@@ -1,10 +1,10 @@
 ```@meta
-CurrentModule = PromptingTools
+CurrentModule = PromptingTools2
 ```
 
 # Text Utilities
 
-Working with Generative AI (and in particular with the text modality), requires a lot of text manipulation. PromptingTools.jl provides a set of utilities to make this process easier and more efficient.
+Working with Generative AI (and in particular with the text modality), requires a lot of text manipulation. PromptingTools2.jl provides a set of utilities to make this process easier and more efficient.
 
 
 ## Highlights
@@ -18,7 +18,7 @@ The main functions to be aware of are
 
 You can import them simply via:
 ```julia
-using PromptingTools: recursive_splitter, replace_words, wrap_string, length_longest_common_subsequence, distance_longest_common_subsequence
+using PromptingTools2: recursive_splitter, replace_words, wrap_string, length_longest_common_subsequence, distance_longest_common_subsequence
 ```
 
 There are many more (especially in the AgentTools module).

@@ -174,7 +174,7 @@ See also: `ai_str`, `aai_str`, `aiembed`
 
 Simple hello world to test the API:
 ```julia
-const PT = PromptingTools
+const PT = PromptingTools2
 schema = PT.OllamaManagedSchema() # We need to explicit if we want Ollama, OpenAISchema is the default
 
 msg = aigenerate(schema, "Say hi!"; model="openhermes2.5-mistral")
@@ -193,7 +193,7 @@ Note: We need to be explicit about the schema we want to use. If we don't, it wi
 ___
 You can use string interpolation:
 ```julia
-const PT = PromptingTools
+const PT = PromptingTools2
 schema = PT.OllamaManagedSchema()
 a = 1
 msg=aigenerate(schema, "What is `\$a+\$a`?"; model="openhermes2.5-mistral")
@@ -202,7 +202,7 @@ msg.content # "The result of `1+1` is `2`."
 ___
 You can provide the whole conversation or more intricate prompts as a `Vector{AbstractMessage}`:
 ```julia
-const PT = PromptingTools
+const PT = PromptingTools2
 schema = PT.OllamaManagedSchema()
 
 conversation = [
@@ -304,7 +304,7 @@ Note: Ollama API currently does not return the token count, so it's set to `(0,0
 # Example
 
 ```julia
-const PT = PromptingTools
+const PT = PromptingTools2
 schema = PT.OllamaManagedSchema()
 
 msg = aiembed(schema, "Hello World"; model="openhermes2.5-mistral")
@@ -314,7 +314,7 @@ msg.content # 4096-element JSON3.Array{Float64...
 We can embed multiple strings at once and they will be `hcat` into a matrix 
  (ie, each column corresponds to one string)
 ```julia
-const PT = PromptingTools
+const PT = PromptingTools2
 schema = PT.OllamaManagedSchema()
 
 msg = aiembed(schema, ["Hello World", "How are you?"]; model="openhermes2.5-mistral")
@@ -323,7 +323,7 @@ msg.content # 4096×2 Matrix{Float64}:
 
 If you plan to calculate the cosine distance between embeddings, you can normalize them first:
 ```julia
-const PT = PromptingTools
+const PT = PromptingTools2
 using LinearAlgebra
 schema = PT.OllamaManagedSchema()
 
@@ -335,7 +335,7 @@ msg.content' * msg.content[:, 1] # [1.0, 0.34]
 
 Similarly, you can use the `postprocess` argument to materialize the data from JSON3.Object by using `postprocess = copy`
 ```julia
-const PT = PromptingTools
+const PT = PromptingTools2
 schema = PT.OllamaManagedSchema()
 
 msg = aiembed(schema, "Hello World", copy; model="openhermes2.5-mistral")

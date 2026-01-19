@@ -1,10 +1,10 @@
 ```@meta
-CurrentModule = PromptingTools
+CurrentModule = PromptingTools2
 ```
 
 # How It Works
 
-This is an advanced section that explains how PromptingTools.jl works under the hood. It is not necessary to understand this to use the package, but it can be helpful for debugging and understanding the limitations of the package.
+This is an advanced section that explains how PromptingTools2.jl works under the hood. It is not necessary to understand this to use the package, but it can be helpful for debugging and understanding the limitations of the package.
 
 We'll start with the key concepts and then walk through an example of `aigenerate` to see how it all fits together.
 
@@ -108,7 +108,7 @@ Optional keyword arguments in `ai*` tend to be:
 
 In addition to the above list of `ai*` functions, you can also use the **"lazy" counterparts** of these functions from the experimental AgentTools module.
 ```julia
-using PromptingTools.Experimental.AgentTools
+using PromptingTools2.Experimental.AgentTools
 ```
 
 For example, `AIGenerate()` will create a lazy instance of `aigenerate`. It is an instance of `AICall` with `aigenerate` as its ai function.
@@ -135,8 +135,8 @@ Lazy AI calls and self-healing mechanisms unlock much more robust and useful LLM
 ## Walkthrough Example for `aigenerate`
 
 ```julia
-using PromptingTools
-const PT = PromptingTools
+using PromptingTools2
+const PT = PromptingTools2
 
 # Let's say this is our ask
 msg = aigenerate(:AssistantAsk; ask="What is the capital of France?")
@@ -161,9 +161,9 @@ template_rendered = PT.render(schema, AITemplate(:AssistantAsk); ask)
 ```
 
 ```plaintext
-2-element Vector{PromptingTools.AbstractChatMessage}:
-  PromptingTools.SystemMessage("You are a world-class AI assistant. Your communication is brief and concise. You're precise and answer only when you're confident in the high quality of your answer.")
-  PromptingTools.UserMessage{String}("# Question\n\n{{ask}}", [:ask], :usermessage)
+2-element Vector{PromptingTools2.AbstractChatMessage}:
+  PromptingTools2.SystemMessage("You are a world-class AI assistant. Your communication is brief and concise. You're precise and answer only when you're confident in the high quality of your answer.")
+  PromptingTools2.UserMessage{String}("# Question\n\n{{ask}}", [:ask], :usermessage)
 ```
 
 Second, we replace the placeholders
@@ -200,7 +200,7 @@ msg = AIMessage(; content = r.response[:choices][1][:message][:content])
 
 In practice, there are more fields we extract, so we define a utility for it: `PT.response_to_message`. Especially, since with parameter `n`, you can request multiple AI responses at once, so we want to re-use our response processing logic.
 
-That's it! I hope you've learned something new about how PromptingTools.jl works under the hood.
+That's it! I hope you've learned something new about how PromptingTools2.jl works under the hood.
 
 ## Walkthrough Example for `aiextract`
 
@@ -210,8 +210,8 @@ It's a bit more complicated than `aigenerate` because it needs to handle the JSO
 
 Let's define a toy example of a struct and see how `aiextract` works under the hood.
 ```julia
-using PromptingTools
-const PT = PromptingTools
+using PromptingTools2
+const PT = PromptingTools2
 
 """
 Extract the name of the food from the sentence. Extract any provided adjectives for the food as well.
@@ -394,8 +394,8 @@ Use the Responses API when you need:
 ### Basic Usage
 
 ```julia
-using PromptingTools
-const PT = PromptingTools
+using PromptingTools2
+const PT = PromptingTools2
 
 # Explicitly use the Responses API with OpenAIResponseSchema
 schema = PT.OpenAIResponseSchema()
