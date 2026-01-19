@@ -63,9 +63,10 @@ include("messages.jl")
 # export pprint
 include("utils.jl")
 
+include("prompt_schema.jl")
 export aigenerate, aiembed, aiclassify, aiextract, aitools, aiscan, aiimage
 # export render # for debugging only
-include("llm_interface.jl")
+
 
 # Usage extraction functions (require AbstractPromptSchema from llm_interface.jl)
 include("utils_usage.jl")
@@ -105,20 +106,21 @@ include("code_eval.jl")
 include("streaming.jl")
 
 ## Individual interfaces
-include("llm_shared.jl")
-include("llm_openai_schema_defs.jl")
+include("integrations/shared.jl")
+include("integrations/openai/schema_defs.jl")
 # OpenAI API has two endpoints: /chat/completions and /responses
-# - llm_openai_chat.jl: Standard Chat Completions API (most models)
-# - llm_openai_responses.jl: Responses API for models like gpt-5.1-codex
-include("llm_openai_chat.jl")
-include("llm_openai_responses.jl")
+# - integrations/openai/chat.jl: Standard Chat Completions API (most models)
+# - integrations/openai/responses.jl: Responses API for models like gpt-5.1-codex
+include("integrations/openai/chat.jl")
+include("integrations/openai/responses.jl")
 
-include("llm_ollama_managed.jl")
-include("llm_ollama.jl")
-include("llm_google.jl")
-include("llm_anthropic.jl")
-include("llm_sharegpt.jl")
-include("llm_tracer.jl")
+include("integrations/ollama_managed.jl")
+include("integrations/ollama.jl")
+include("integrations/google.jl")
+include("integrations/anthropic.jl")
+include("integrations/sharegpt.jl")
+include("integrations/tracer.jl")
+include("integrations/langdock.jl")
 
 ## Custom retry layer
 include("retry_layer.jl")
