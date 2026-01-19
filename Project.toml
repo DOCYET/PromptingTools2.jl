@@ -21,6 +21,7 @@ StreamCallbacks = "c1b9e933-98a0-46fc-8ea7-3b58b195fb0a"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [compat]
+julia = "1.11"
 AbstractTrees = "0.4.5"
 Base64 = "1.11.0"
 Dates = "1.11.0"
